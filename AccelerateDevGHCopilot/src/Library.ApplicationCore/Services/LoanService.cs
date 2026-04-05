@@ -1,4 +1,4 @@
-using Library.ApplicationCore;
+﻿using Library.ApplicationCore;
 using Library.ApplicationCore.Entities;
 using Library.ApplicationCore.Enums;
 
@@ -11,60 +11,62 @@ public class LoanService : ILoanService
         _loanRepository = loanRepository;
     }
 
-    public async Task<LoanReturnStatus> ReturnLoan(int loanId)
+    public async Task<LoanReturnStatus> DevolverEmprestimo(int loanId)
     {
-        Loan? loan = await _loanRepository.GetLoan(loanId);
+        Loan? loan = await _loanRepository.ObterEmprestimo(loanId);
         if (loan == null)
         {
-            return LoanReturnStatus.LoanNotFound;
+            return LoanReturnStatus.EmprestimoNaoEncontrado;
         }
 
         // check if already returned
-        if (loan.ReturnDate != null)
+        if (loan.DataDevolucao != null)
         {
-            return LoanReturnStatus.AlreadyReturned;
+            return LoanReturnStatus.JaDevolvido;
         }
 
-        loan.ReturnDate = DateTime.Now;
+        loan.DataDevolucao = DateTime.Now;
         try
         {
-            await _loanRepository.UpdateLoan(loan);
-            return LoanReturnStatus.Success;
+            await _loanRepository.AtualizarEmprestimo(loan);
+            return LoanReturnStatus.Sucesso;
         }
         catch (Exception e)
         {
-            return LoanReturnStatus.Error;
+            return LoanReturnStatus.Erro;
         }
     }
 
-    public const int ExtendByDays = 14;
+    public const int DiasProrrogacao = 14;
 
-    public async Task<LoanExtensionStatus> ExtendLoan(int loanId)
+    public async Task<LoanExtensionStatus> ProrrogarEmprestimo(int loanId)
     {
-        var loan = await _loanRepository.GetLoan(loanId);
+        var loan = await _loanRepository.ObterEmprestimo(loanId);
 
         if (loan == null)
-            return LoanExtensionStatus.LoanNotFound;
+            return LoanExtensionStatus.EmprestimoNaoEncontrado;
 
         // Check if patron's membership is expired
-        if (loan.Patron!.MembershipEnd < DateTime.Now)
-            return LoanExtensionStatus.MembershipExpired;
+        if (loan.Leitor!.FimAssociacao < DateTime.Now)
+            return LoanExtensionStatus.AssociacaoExpirada;
 
-        if (loan.ReturnDate != null)
-            return LoanExtensionStatus.LoanReturned;
+        if (loan.DataDevolucao != null)
+            return LoanExtensionStatus.EmprestimoDevolvido;
 
-        if (loan.DueDate < DateTime.Now)
-            return LoanExtensionStatus.LoanExpired;
+        if (loan.DataPrevistaDevolucao < DateTime.Now)
+            return LoanExtensionStatus.EmprestimoExpirado;
 
-        loan.DueDate = loan.DueDate.AddDays(ExtendByDays);
+        loan.DataPrevistaDevolucao = loan.DataPrevistaDevolucao.AddDays(DiasProrrogacao);
         try
         {
-            await _loanRepository.UpdateLoan(loan);
-            return LoanExtensionStatus.Success;
+            await _loanRepository.AtualizarEmprestimo(loan);
+            return LoanExtensionStatus.Sucesso;
         }
         catch (Exception e)
         {
-            return LoanExtensionStatus.Error;
+            return LoanExtensionStatus.Erro;
         }
     }
 }
+
+

@@ -1,10 +1,13 @@
 ﻿namespace Library.Console;
 
-public enum ConsoleState
+public enum EstadoConsole
 {
-    PatronSearch,
-    PatronSearchResults,
-    PatronDetails,
-    LoanDetails,
-    Quit
+    BuscaLeitor,
+    ResultadoBuscaLeitor,
+    DetalhesLeitor,
+    DetalhesEmprestimo,
+    Sair
 }
+
+
+

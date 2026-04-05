@@ -1,8 +1,10 @@
-using Library.ApplicationCore.Entities;
+﻿using Library.ApplicationCore.Entities;
 
 namespace Library.ApplicationCore;
 
 public interface ILoanRepository {
-    Task<Loan?> GetLoan(int loanId);
-    Task UpdateLoan(Loan loan);
+    Task<Loan?> ObterEmprestimo(int loanId);
+    Task AtualizarEmprestimo(Loan loan);
 }
+
+

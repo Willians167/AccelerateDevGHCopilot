@@ -4,15 +4,17 @@ namespace Library.ApplicationCore.Enums;
 
 public enum LoanReturnStatus
 {
-    [Description("Book was successfully returned.")]
-    Success,
+    [Description("Livro devolvido com sucesso.")]
+    Sucesso,
 
-    [Description("Loan not found.")]
-    LoanNotFound,
+    [Description("Empréstimo não encontrado.")]
+    EmprestimoNaoEncontrado,
 
-    [Description("Cannot return book as the book is already returned.")]
-    AlreadyReturned,
+    [Description("Não é possível devolver o livro, pois ele já foi devolvido.")]
+    JaDevolvido,
 
-    [Description("Cannot return book due to an error.")]
-    Error
+    [Description("Não foi possível devolver o livro devido a um erro.")]
+    Erro
 }
+
+

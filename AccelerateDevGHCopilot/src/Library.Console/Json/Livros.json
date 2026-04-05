@@ -1,0 +1,162 @@
+﻿[
+  {
+    "Id": 1,
+    "Titulo": "Book One",
+    "AutorId": 1,
+    "Genero": "Dystopian",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524935"
+  },
+  {
+    "Id": 2,
+    "Titulo": "Book Two",
+    "AutorId": 2,
+    "Genero": "Classic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524936"
+  },
+  {
+    "Id": 3,
+    "Titulo": "Book Three",
+    "AutorId": 3,
+    "Genero": "Romance",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524937"
+  },
+  {
+    "Id": 4,
+    "Titulo": "Book Four",
+    "AutorId": 4,
+    "Genero": "Classic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524938"
+  },
+  {
+    "Id": 5,
+    "Titulo": "Book Five",
+    "AutorId": 5,
+    "Genero": "Coming-of-age",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524939"
+  },
+  {
+    "Id": 6,
+    "Titulo": "Book Six",
+    "AutorId": 6,
+    "Genero": "Modernist",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524940"
+  },
+  {
+    "Id": 7,
+    "Titulo": "Book Seven",
+    "AutorId": 7,
+    "Genero": "Adventure",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524941"
+  },
+  {
+    "Id": 8,
+    "Titulo": "Book Eight",
+    "AutorId": 8,
+    "Genero": "Fantasy",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524942"
+  },
+  {
+    "Id": 9,
+    "Titulo": "Book Nine",
+    "AutorId": 9,
+    "Genero": "Fantasy",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524943"
+  },
+  {
+    "Id": 10,
+    "Titulo": "Book Ten",
+    "AutorId": 10,
+    "Genero": "Epic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524944"
+  },
+  {
+    "Id": 11,
+    "Titulo": "Book Eleven",
+    "AutorId": 11,
+    "Genero": "Psychological",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524945"
+  },
+  {
+    "Id": 12,
+    "Titulo": "Book Twelve",
+    "AutorId": 12,
+    "Genero": "Psychological",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524946"
+  },
+  {
+    "Id": 13,
+    "Titulo": "Book Thirteen",
+    "AutorId": 13,
+    "Genero": "Magical realism",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524947"
+  },
+  {
+    "Id": 14,
+    "Titulo": "Book Fourteen",
+    "AutorId": 14,
+    "Genero": "Classic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524948"
+  },
+  {
+    "Id": 15,
+    "Titulo": "Book Fifteen",
+    "AutorId": 15,
+    "Genero": "Adventure",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524949"
+  },
+  {
+    "Id": 16,
+    "Titulo": "Book Sixteen",
+    "AutorId": 16,
+    "Genero": "Historical",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524950"
+  },
+  {
+    "Id": 17,
+    "Titulo": "Book Seventeen",
+    "AutorId": 17,
+    "Genero": "Gothic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524951"
+  },
+  {
+    "Id": 18,
+    "Titulo": "Book Eighteen",
+    "AutorId": 18,
+    "Genero": "Dystopian",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524952"
+  },
+  {
+    "Id": 19,
+    "Titulo": "Book Nineteen",
+    "AutorId": 19,
+    "Genero": "Classic",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524953"
+  },
+  {
+    "Id": 20,
+    "Titulo": "Book Twenty",
+    "AutorId": 20,
+    "Genero": "Adventure",
+    "NomeImagem": "BookCover01.jpg",
+    "ISBN": "978-0451524954"
+  }
+]

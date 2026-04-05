@@ -1,39 +1,41 @@
-using Library.ApplicationCore.Entities;
+﻿using Library.ApplicationCore.Entities;
 
 public static class PatronFactory
 {
     public static int patronId = 42;
     
-    public static Patron CreateCurrentPatron()
+    public static Leitor CreateCurrentPatron()
     {
-        return new Patron
+        return new Leitor
         {
             Id = patronId++,
-            Name = "John Doe",
-            MembershipEnd = DateTime.Now.AddDays(1),
-            Loans = new List<Loan>()
+            Nome = "John Doe",
+            FimAssociacao = DateTime.Now.AddDays(1),
+            Emprestimos = new List<Loan>()
         };
     }
 
-        public static Patron CreateTooEarlyToRenewPatron()
+        public static Leitor CreateTooEarlyToRenewPatron()
     {
-        return new Patron
+        return new Leitor
         {
             Id = patronId++,
-            Name = "John Doe",
-            MembershipEnd = DateTime.Now.AddMonths(2),
-            Loans = new List<Loan>()
+            Nome = "John Doe",
+            FimAssociacao = DateTime.Now.AddMonths(2),
+            Emprestimos = new List<Loan>()
         };
     }
     
-    public static Patron CreateExpiredPatron()
+    public static Leitor CreateExpiredPatron()
     {
-        return new Patron
+        return new Leitor
         {
             Id = patronId++,
-            Name = "John Doe",
-            MembershipEnd = DateTime.Now.AddMonths(-2),
-            Loans = new List<Loan>()
+            Nome = "John Doe",
+            FimAssociacao = DateTime.Now.AddMonths(-2),
+            Emprestimos = new List<Loan>()
         };
     }
 }
+
+

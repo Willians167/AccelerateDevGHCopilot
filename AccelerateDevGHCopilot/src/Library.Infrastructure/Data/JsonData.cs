@@ -6,11 +6,11 @@ namespace Library.Infrastructure.Data;
 
 public class JsonData
 {
-    public List<Author>? Authors { get; set; }
-    public List<Book>? Books { get; set; }
-    public List<BookItem>? BookItems { get; set; }
-    public List<Patron>? Patrons { get; set; }
-    public List<Loan>? Loans { get; set; }
+    public List<Autor>? Autores { get; set; }
+    public List<Livro>? Livros { get; set; }
+    public List<ItemLivro>? ItensLivro { get; set; }
+    public List<Leitor>? Leitores { get; set; }
+    public List<Loan>? Emprestimos { get; set; }
 
     private readonly string _authorsPath;
     private readonly string _booksPath;
@@ -21,31 +21,31 @@ public class JsonData
     public JsonData(IConfiguration configuration)
     {
         var section = configuration.GetSection("JsonPaths");
-        _authorsPath = section["Authors"] ?? Path.Combine("Json", "Authors.json");
-        _booksPath = section["Books"] ?? Path.Combine("Json", "Books.json");
-        _bookItemsPath = section["BookItems"] ?? Path.Combine("Json", "BookItems.json");
-        _patronsPath = section["Patrons"] ?? Path.Combine("Json", "Patrons.json");
-        _loansPath = section["Loans"] ?? Path.Combine("Json", "Loans.json");
+        _authorsPath = section["Autores"] ?? Path.Combine("Json", "Autores.json");
+        _booksPath = section["Livros"] ?? Path.Combine("Json", "Livros.json");
+        _bookItemsPath = section["ItensLivro"] ?? Path.Combine("Json", "ItensLivro.json");
+        _patronsPath = section["Leitores"] ?? Path.Combine("Json", "Leitores.json");
+        _loansPath = section["Emprestimos"] ?? Path.Combine("Json", "Emprestimos.json");
     }
 
-    public async Task EnsureDataLoaded()
+    public async Task GarantirDadosCarregados()
     {
-        if (Patrons == null)
+        if (Leitores == null)
         {
-            await LoadData();
+            await CarregarDados();
         }
     }
 
-    public async Task LoadData()
+    public async Task CarregarDados()
     {
-        Authors = await LoadJson<List<Author>>(_authorsPath);
-        Books = await LoadJson<List<Book>>(_booksPath);
-        BookItems = await LoadJson<List<BookItem>>(_bookItemsPath);
-        Patrons = await LoadJson<List<Patron>>(_patronsPath);
-        Loans = await LoadJson<List<Loan>>(_loansPath);
+        Autores = await LoadJson<List<Autor>>(_authorsPath);
+        Livros = await LoadJson<List<Livro>>(_booksPath);
+        ItensLivro = await LoadJson<List<ItemLivro>>(_bookItemsPath);
+        Leitores = await LoadJson<List<Leitor>>(_patronsPath);
+        Emprestimos = await LoadJson<List<Loan>>(_loansPath);
     }
 
-    public async Task SaveLoans(IEnumerable<Loan> loans)
+    public async Task SalvarEmprestimos(IEnumerable<Loan> loans)
     {
         List<Loan> loanList = new List<Loan>();
         foreach (var l in loans)
@@ -54,26 +54,26 @@ public class JsonData
             {
                 // making sure only a subset of properties is set and saved
                 Id = l.Id,
-                BookItemId = l.BookItemId,
-                PatronId = l.PatronId,
-                LoanDate = l.LoanDate,
-                DueDate = l.DueDate,
-                ReturnDate = l.ReturnDate
+                ItemLivroId = l.ItemLivroId,
+                LeitorId = l.LeitorId,
+                DataEmprestimo = l.DataEmprestimo,
+                DataPrevistaDevolucao = l.DataPrevistaDevolucao,
+                DataDevolucao = l.DataDevolucao
             };
             loanList.Add(loan);
         }
         await SaveJson(_loansPath, loanList);
     }
 
-    public async Task SavePatrons(IEnumerable<Patron> patrons)
+    public async Task SalvarLeitores(IEnumerable<Leitor> patrons)
     {
-        await SaveJson(_patronsPath, patrons.Select(p => new Patron
+        await SaveJson(_patronsPath, patrons.Select(p => new Leitor
         {
             Id = p.Id,
-            Name = p.Name,
-            MembershipStart = p.MembershipStart,
-            MembershipEnd = p.MembershipEnd,
-            ImageName = p.ImageName,
+            Nome = p.Nome,
+            InicioAssociacao = p.InicioAssociacao,
+            FimAssociacao = p.FimAssociacao,
+            NomeImagem = p.NomeImagem,
         }).ToList());
     }
 
@@ -85,65 +85,65 @@ public class JsonData
         }
     }
 
-    public List<Patron> GetPopulatedPatrons(IEnumerable<Patron> patrons)
+    public List<Leitor> ObterLeitoresPopulados(IEnumerable<Leitor> patrons)
     {
-        List<Patron> populated = new List<Patron>();
-        foreach (Patron patron in patrons)
+        List<Leitor> populated = new List<Leitor>();
+        foreach (Leitor patron in patrons)
         {
-            populated.Add(GetPopulatedPatron(patron));
+            populated.Add(ObterLeitorPopulado(patron));
         }
         return populated;
     }
 
-    public Patron GetPopulatedPatron(Patron p)
+    public Leitor ObterLeitorPopulado(Leitor p)
     {
-        Patron populated = new Patron
+        Leitor populated = new Leitor
         {
             Id = p.Id,
-            Name = p.Name,
-            ImageName = p.ImageName,
-            MembershipStart = p.MembershipStart,
-            MembershipEnd = p.MembershipEnd,
-            Loans = new List<Loan>()
+            Nome = p.Nome,
+            NomeImagem = p.NomeImagem,
+            InicioAssociacao = p.InicioAssociacao,
+            FimAssociacao = p.FimAssociacao,
+            Emprestimos = new List<Loan>()
         };
 
-        foreach (Loan loan in Loans!)
+        foreach (Loan loan in Emprestimos!)
         {
-            if (loan.PatronId == p.Id)
+            if (loan.LeitorId == p.Id)
             {
-                populated.Loans.Add(GetPopulatedLoan(loan));
+                populated.Emprestimos.Add(ObterEmprestimoPopulado(loan));
             }
         }
 
         return populated;
     }
 
-    public Loan GetPopulatedLoan(Loan l)
+    public Loan ObterEmprestimoPopulado(Loan l)
     {
         Loan populated = new Loan
         {
             Id = l.Id,
-            BookItemId = l.BookItemId,
-            PatronId = l.PatronId,
-            LoanDate = l.LoanDate,
-            DueDate = l.DueDate,
-            ReturnDate = l.ReturnDate
+            ItemLivroId = l.ItemLivroId,
+            LeitorId = l.LeitorId,
+            DataEmprestimo = l.DataEmprestimo,
+            DataPrevistaDevolucao = l.DataPrevistaDevolucao,
+            DataDevolucao = l.DataDevolucao
         };
 
-        foreach (BookItem bi in BookItems!)
+        foreach (ItemLivro bi in ItensLivro!)
         {
-            if (bi.Id == l.BookItemId)
+            if (bi.Id == l.ItemLivroId)
             {
-                populated.BookItem = GetPopulatedBookItem(bi);
+                populated.ItemLivro = ObterItemLivroPopulado(bi);
                 break;
             }
         }
 
-        foreach (Patron p in Patrons!)
+        foreach (Leitor p in Leitores!)
         {
-            if (p.Id == l.PatronId)
+            if (p.Id == l.LeitorId)
             {
-                populated.Patron = p;
+                populated.Leitor = p;
                 break;
             }
         }
@@ -151,21 +151,21 @@ public class JsonData
         return populated;
     }
 
-    public BookItem GetPopulatedBookItem(BookItem bi)
+    public ItemLivro ObterItemLivroPopulado(ItemLivro bi)
     {
-        BookItem populated = new BookItem
+        ItemLivro populated = new ItemLivro
         {
             Id = bi.Id,
-            BookId = bi.BookId,
-            AcquisitionDate = bi.AcquisitionDate,
-            Condition = bi.Condition
+            LivroId = bi.LivroId,
+            DataAquisicao = bi.DataAquisicao,
+            Condicao = bi.Condicao
         };
 
-        foreach (Book b in Books!)
+        foreach (Livro b in Livros!)
         {
-            if (b.Id == bi.BookId)
+            if (b.Id == bi.LivroId)
             {
-                populated.Book = GetPopulatedBook(b);
+                populated.Livro = ObterLivroPopulado(b);
                 break;
             }
         }
@@ -173,26 +173,26 @@ public class JsonData
         return populated;
     }
 
-    public Book GetPopulatedBook(Book b)
+    public Livro ObterLivroPopulado(Livro b)
     {
-        Book populated = new Book
+        Livro populated = new Livro
         {
             Id = b.Id,
-            Title = b.Title,
-            AuthorId = b.AuthorId,
-            Genre = b.Genre,
+            Titulo = b.Titulo,
+            AutorId = b.AutorId,
+            Genero = b.Genero,
             ISBN = b.ISBN,
-            ImageName = b.ImageName
+            NomeImagem = b.NomeImagem
         };
 
-        foreach (Author a in Authors!)
+        foreach (Autor a in Autores!)
         {
-            if (a.Id == b.AuthorId)
+            if (a.Id == b.AutorId)
             {
-                populated.Author = new Author
+                populated.Autor = new Autor
                 {
                     Id = a.Id,
-                    Name = a.Name
+                    Nome = a.Nome
                 };
                 break;
             }
@@ -210,3 +210,6 @@ public class JsonData
     }
 
 }
+
+
+

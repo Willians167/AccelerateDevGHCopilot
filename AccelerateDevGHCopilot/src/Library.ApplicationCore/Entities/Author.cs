@@ -1,7 +1,9 @@
 ﻿namespace Library.ApplicationCore.Entities;
 
-public class Author
+public class Autor
 {
     public int Id { get; set; }
-    public required string Name { get; set; }
+    public required string Nome { get; set; }
 }
+
+

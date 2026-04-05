@@ -1,6 +1,9 @@
-using Library.ApplicationCore.Enums;
+﻿using Library.ApplicationCore.Enums;
 
 public interface IPatronService
 {
-    Task<MembershipRenewalStatus> RenewMembership(int patronId);
+    Task<MembershipRenewalStatus> RenovarAssociacao(int patronId);
 }
+
+
+

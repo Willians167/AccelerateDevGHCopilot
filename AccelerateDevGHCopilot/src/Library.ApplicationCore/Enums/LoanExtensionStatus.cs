@@ -4,21 +4,23 @@ namespace Library.ApplicationCore.Enums;
 
 public enum LoanExtensionStatus
 {
-    [Description("Book loan extension was successful.")]
-    Success,
+    [Description("A prorrogação do empréstimo foi realizada com sucesso.")]
+    Sucesso,
 
-    [Description("Loan not found.")]
-    LoanNotFound,
+    [Description("Empréstimo não encontrado.")]
+    EmprestimoNaoEncontrado,
 
-    [Description("Cannot extend book loan as it already has expired. Return the book instead.")]
-    LoanExpired,
+    [Description("Não é possível prorrogar o empréstimo, pois ele já expirou. Devolva o livro.")]
+    EmprestimoExpirado,
 
-    [Description("Cannot extend book loan due to expired patron's membership.")]
-    MembershipExpired,
+    [Description("Não é possível prorrogar o empréstimo porque a associação do leitor está expirada.")]
+    AssociacaoExpirada,
 
-    [Description("Cannot extend book loan as the book is already returned.")]
-    LoanReturned,
+    [Description("Não é possível prorrogar o empréstimo porque o livro já foi devolvido.")]
+    EmprestimoDevolvido,
 
-    [Description("Cannot extend book loan due to an error.")]
-    Error
+    [Description("Não foi possível prorrogar o empréstimo devido a um erro.")]
+    Erro
 }
+
+

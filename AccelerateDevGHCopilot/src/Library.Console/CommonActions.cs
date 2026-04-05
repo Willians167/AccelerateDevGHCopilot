@@ -1,13 +1,17 @@
-namespace Library.Console;
+﻿namespace Library.Console;
 
 [Flags]
-public enum CommonActions
+public enum AcoesComuns
 {
-    Repeat = 0,
-    Select = 1,
-    Quit = 2,
-    SearchPatrons = 4,
-    RenewPatronMembership = 8,
-    ReturnLoanedBook = 16,
-    ExtendLoanedBook = 32
+    Repetir = 0,
+    Selecionar = 1,
+    Sair = 2,
+    BuscarLeitores = 4,
+    BuscarLivros = 8,
+    RenovarAssociacaoLeitor = 16,
+    DevolverLivroEmprestado = 32,
+    ProrrogarLivroEmprestado = 64
 }
+
+
+

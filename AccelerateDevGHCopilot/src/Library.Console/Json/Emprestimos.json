@@ -1,0 +1,403 @@
+﻿[
+    {
+      "Id": 1,
+      "ItemLivroId": 17,
+      "LeitorId": 22,
+      "DataEmprestimo": "2023-12-08T00:40:43.1808862",
+      "DataPrevistaDevolucao": "2023-12-22T00:40:43.1808862",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 2,
+      "ItemLivroId": 6,
+      "LeitorId": 28,
+      "DataEmprestimo": "2023-12-17T00:40:43.1809243",
+      "DataPrevistaDevolucao": "2023-12-31T00:40:43.1809243",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 3,
+      "ItemLivroId": 16,
+      "LeitorId": 4,
+      "DataEmprestimo": "2023-12-23T00:40:43.1809289",
+      "DataPrevistaDevolucao": "2024-01-06T00:40:43.1809289",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 4,
+      "ItemLivroId": 17,
+      "LeitorId": 14,
+      "DataEmprestimo": "2023-12-22T00:40:43.1809292",
+      "DataPrevistaDevolucao": "2024-01-05T00:40:43.1809292",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 5,
+      "ItemLivroId": 6,
+      "LeitorId": 9,
+      "DataEmprestimo": "2023-12-09T00:40:43.1809295",
+      "DataPrevistaDevolucao": "2023-12-23T00:40:43.1809295",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 6,
+      "ItemLivroId": 14,
+      "LeitorId": 25,
+      "DataEmprestimo": "2023-12-27T00:40:43.18093",
+      "DataPrevistaDevolucao": "2024-01-10T00:40:43.18093",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 7,
+      "ItemLivroId": 12,
+      "LeitorId": 50,
+      "DataEmprestimo": "2023-12-27T00:40:43.1809304",
+      "DataPrevistaDevolucao": "2024-01-10T00:40:43.1809304",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 8,
+      "ItemLivroId": 18,
+      "LeitorId": 28,
+      "DataEmprestimo": "2023-12-26T00:40:43.1809306",
+      "DataPrevistaDevolucao": "2024-01-09T00:40:43.1809306",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 9,
+      "ItemLivroId": 8,
+      "LeitorId": 9,
+      "DataEmprestimo": "2023-12-10T00:40:43.1809309",
+      "DataPrevistaDevolucao": "2023-12-24T00:40:43.1809309",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 10,
+      "ItemLivroId": 16,
+      "LeitorId": 3,
+      "DataEmprestimo": "2023-12-26T00:40:43.1809312",
+      "DataPrevistaDevolucao": "2024-01-09T00:40:43.1809312",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 11,
+      "ItemLivroId": 4,
+      "LeitorId": 42,
+      "DataEmprestimo": "2023-12-15T00:40:43.1809315",
+      "DataPrevistaDevolucao": "2023-12-29T00:40:43.1809315",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 12,
+      "ItemLivroId": 17,
+      "LeitorId": 7,
+      "DataEmprestimo": "2023-12-23T00:40:43.1809331",
+      "DataPrevistaDevolucao": "2024-01-06T00:40:43.1809331",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 13,
+      "ItemLivroId": 12,
+      "LeitorId": 5,
+      "DataEmprestimo": "2023-12-27T00:40:43.1809333",
+      "DataPrevistaDevolucao": "2024-01-10T00:40:43.1809333",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 14,
+      "ItemLivroId": 4,
+      "LeitorId": 9,
+      "DataEmprestimo": "2023-12-10T00:40:43.1809337",
+      "DataPrevistaDevolucao": "2023-12-24T00:40:43.1809337",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 15,
+      "ItemLivroId": 7,
+      "LeitorId": 28,
+      "DataEmprestimo": "2023-12-23T00:40:43.1809339",
+      "DataPrevistaDevolucao": "2024-01-06T00:40:43.1809339",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 16,
+      "ItemLivroId": 14,
+      "LeitorId": 3,
+      "DataEmprestimo": "2023-12-08T00:40:43.1809342",
+      "DataPrevistaDevolucao": "2023-12-22T00:40:43.1809342",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 17,
+      "ItemLivroId": 5,
+      "LeitorId": 48,
+      "DataEmprestimo": "2023-12-16T00:40:43.1809344",
+      "DataPrevistaDevolucao": "2023-12-30T00:40:43.1809344",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 18,
+      "ItemLivroId": 4,
+      "LeitorId": 49,
+      "DataEmprestimo": "2023-12-19T00:40:43.1809348",
+      "DataPrevistaDevolucao": "2024-01-02T00:40:43.1809348",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 19,
+      "ItemLivroId": 13,
+      "LeitorId": 33,
+      "DataEmprestimo": "2023-12-28T00:40:43.180935",
+      "DataPrevistaDevolucao": "2024-01-11T00:40:43.180935",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 20,
+      "ItemLivroId": 14,
+      "LeitorId": 48,
+      "DataEmprestimo": "2023-12-27T00:40:43.1809353",
+      "DataPrevistaDevolucao": "2024-01-10T00:40:43.1809353",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 21,
+      "ItemLivroId": 7,
+      "LeitorId": 5,
+      "DataEmprestimo": "2023-12-12T00:40:43.1809368",
+      "DataPrevistaDevolucao": "2023-12-26T00:40:43.1809368",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 22,
+      "ItemLivroId": 9,
+      "LeitorId": 1,
+      "DataEmprestimo": "2023-12-09T00:40:43.1809371",
+      "DataPrevistaDevolucao": "2023-12-23T00:40:43.1809371",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 23,
+      "ItemLivroId": 11,
+      "LeitorId": 33,
+      "DataEmprestimo": "2023-12-26T00:40:43.1809374",
+      "DataPrevistaDevolucao": "2024-01-09T00:40:43.1809374",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 24,
+      "ItemLivroId": 10,
+      "LeitorId": 46,
+      "DataEmprestimo": "2023-12-28T00:40:43.1809376",
+      "DataPrevistaDevolucao": "2024-01-11T00:40:43.1809376",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 25,
+      "ItemLivroId": 20,
+      "LeitorId": 41,
+      "DataEmprestimo": "2023-12-12T00:40:43.1809379",
+      "DataPrevistaDevolucao": "2023-12-26T00:40:43.1809379",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 26,
+      "ItemLivroId": 13,
+      "LeitorId": 15,
+      "DataEmprestimo": "2023-12-16T00:40:43.1809382",
+      "DataPrevistaDevolucao": "2023-12-30T00:40:43.1809382",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 27,
+      "ItemLivroId": 15,
+      "LeitorId": 23,
+      "DataEmprestimo": "2023-12-18T00:40:43.1809384",
+      "DataPrevistaDevolucao": "2024-01-01T00:40:43.1809384",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 28,
+      "ItemLivroId": 15,
+      "LeitorId": 31,
+      "DataEmprestimo": "2023-12-11T00:40:43.1809387",
+      "DataPrevistaDevolucao": "2023-12-25T00:40:43.1809387",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 29,
+      "ItemLivroId": 4,
+      "LeitorId": 10,
+      "DataEmprestimo": "2023-12-18T00:40:43.1809402",
+      "DataPrevistaDevolucao": "2024-01-01T00:40:43.1809402",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 30,
+      "ItemLivroId": 6,
+      "LeitorId": 18,
+      "DataEmprestimo": "2023-12-12T00:40:43.1809405",
+      "DataPrevistaDevolucao": "2023-12-26T00:40:43.1809405",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 31,
+      "ItemLivroId": 11,
+      "LeitorId": 3,
+      "DataEmprestimo": "2023-12-16T00:40:43.1809408",
+      "DataPrevistaDevolucao": "2023-12-30T00:40:43.1809408",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 32,
+      "ItemLivroId": 8,
+      "LeitorId": 20,
+      "DataEmprestimo": "2023-12-22T00:40:43.1809411",
+      "DataPrevistaDevolucao": "2024-01-05T00:40:43.1809411",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 33,
+      "ItemLivroId": 14,
+      "LeitorId": 12,
+      "DataEmprestimo": "2023-12-28T00:40:43.1809415",
+      "DataPrevistaDevolucao": "2024-01-11T00:40:43.1809415",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 34,
+      "ItemLivroId": 19,
+      "LeitorId": 29,
+      "DataEmprestimo": "2023-12-28T00:40:43.1809458",
+      "DataPrevistaDevolucao": "2024-01-11T00:40:43.1809458",
+      "DataDevolucao": "2023-12-29T00:40:54.582495"
+    },
+    {
+      "Id": 35,
+      "ItemLivroId": 7,
+      "LeitorId": 45,
+      "DataEmprestimo": "2023-12-17T00:40:43.180946",
+      "DataPrevistaDevolucao": "2023-12-31T00:40:43.180946",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 36,
+      "ItemLivroId": 11,
+      "LeitorId": 3,
+      "DataEmprestimo": "2023-12-10T00:40:43.1809463",
+      "DataPrevistaDevolucao": "2023-12-24T00:40:43.1809463",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 37,
+      "ItemLivroId": 1,
+      "LeitorId": 5,
+      "DataEmprestimo": "2023-12-18T00:40:43.1809466",
+      "DataPrevistaDevolucao": "2024-01-18T00:40:43.1809466",
+      "DataDevolucao": "2024-01-17T00:40:43.1809466"
+    },
+    {
+      "Id": 38,
+      "ItemLivroId": 15,
+      "LeitorId": 25,
+      "DataEmprestimo": "2023-12-26T00:40:43.1809481",
+      "DataPrevistaDevolucao": "2024-01-09T00:40:43.1809481",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 39,
+      "ItemLivroId": 4,
+      "LeitorId": 33,
+      "DataEmprestimo": "2023-12-18T00:40:43.1809484",
+      "DataPrevistaDevolucao": "2024-01-01T00:40:43.1809484",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 40,
+      "ItemLivroId": 5,
+      "LeitorId": 33,
+      "DataEmprestimo": "2023-12-25T00:40:43.1809487",
+      "DataPrevistaDevolucao": "2024-01-08T00:40:43.1809487",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 41,
+      "ItemLivroId": 14,
+      "LeitorId": 13,
+      "DataEmprestimo": "2023-12-15T00:40:43.1809489",
+      "DataPrevistaDevolucao": "2023-12-29T00:40:43.1809489",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 42,
+      "ItemLivroId": 11,
+      "LeitorId": 10,
+      "DataEmprestimo": "2023-12-12T00:40:43.1809493",
+      "DataPrevistaDevolucao": "2023-12-26T00:40:43.1809493",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 43,
+      "ItemLivroId": 9,
+      "LeitorId": 45,
+      "DataEmprestimo": "2023-12-14T00:40:43.1809496",
+      "DataPrevistaDevolucao": "2023-12-28T00:40:43.1809496",
+      "DataDevolucao": "2023-12-29T00:49:42.3406277"
+    },
+    {
+      "Id": 44,
+      "ItemLivroId": 3,
+      "LeitorId": 46,
+      "DataEmprestimo": "2023-12-08T00:40:43.1809498",
+      "DataPrevistaDevolucao": "2023-12-22T00:40:43.1809498",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 45,
+      "ItemLivroId": 5,
+      "LeitorId": 10,
+      "DataEmprestimo": "2023-12-24T00:40:43.1809501",
+      "DataPrevistaDevolucao": "2024-01-07T00:40:43.1809501",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 46,
+      "ItemLivroId": 1,
+      "LeitorId": 49,
+      "DataEmprestimo": "2024-07-09T00:40:43.1809503",
+      "DataPrevistaDevolucao": "2024-09-09T00:40:43.1809503",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 47,
+      "ItemLivroId": 8,
+      "LeitorId": 36,
+      "DataEmprestimo": "2023-12-11T00:40:43.1809507",
+      "DataPrevistaDevolucao": "2023-12-25T00:40:43.1809507",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 48,
+      "ItemLivroId": 5,
+      "LeitorId": 10,
+      "DataEmprestimo": "2023-12-18T00:40:43.1809509",
+      "DataPrevistaDevolucao": "2024-01-01T00:40:43.1809509",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 49,
+      "ItemLivroId": 20,
+      "LeitorId": 24,
+      "DataEmprestimo": "2023-12-16T00:40:43.1809512",
+      "DataPrevistaDevolucao": "2023-12-30T00:40:43.1809512",
+      "DataDevolucao": null
+    },
+    {
+      "Id": 50,
+      "ItemLivroId": 2,
+      "LeitorId": 45,
+      "DataEmprestimo": "2023-12-13T00:40:43.1809514",
+      "DataPrevistaDevolucao": "2023-12-27T00:40:43.1809514",
+      "DataDevolucao": "2023-12-29T00:49:48.9561798"
+    }
+  ]
+

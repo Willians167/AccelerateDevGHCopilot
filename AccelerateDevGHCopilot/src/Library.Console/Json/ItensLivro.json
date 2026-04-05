@@ -1,0 +1,122 @@
+﻿[
+  {
+    "Id": 1,
+    "LivroId": 1,
+    "DataAquisicao": "2023-09-20T00:40:43.1716563",
+    "Condicao": "Good"
+  },
+  {
+    "Id": 2,
+    "LivroId": 2,
+    "DataAquisicao": "2023-09-20T00:40:43.1717503",
+    "Condicao": "Fair"
+  },
+  {
+    "Id": 3,
+    "LivroId": 3,
+    "DataAquisicao": "2023-09-20T00:40:43.1717511",
+    "Condicao": "Excellent"
+  },
+  {
+    "Id": 4,
+    "LivroId": 4,
+    "DataAquisicao": "2023-09-20T00:40:43.1717513",
+    "Condicao": "Poor"
+  },
+  {
+    "Id": 5,
+    "LivroId": 5,
+    "DataAquisicao": "2023-09-20T00:40:43.1717516",
+    "Condicao": "Good"
+  },
+  {
+    "Id": 6,
+    "LivroId": 6,
+    "DataAquisicao": "2023-09-20T00:40:43.1717521",
+    "Condicao": "Fair"
+  },
+  {
+    "Id": 7,
+    "LivroId": 7,
+    "DataAquisicao": "2023-09-20T00:40:43.1717523",
+    "Condicao": "Excellent"
+  },
+  {
+    "Id": 8,
+    "LivroId": 8,
+    "DataAquisicao": "2023-09-20T00:40:43.1717526",
+    "Condicao": "Poor"
+  },
+  {
+    "Id": 9,
+    "LivroId": 9,
+    "DataAquisicao": "2023-09-20T00:40:43.171757",
+    "Condicao": "Good"
+  },
+  {
+    "Id": 10,
+    "LivroId": 10,
+    "DataAquisicao": "2023-09-20T00:40:43.1717574",
+    "Condicao": "Fair"
+  },
+  {
+    "Id": 11,
+    "LivroId": 11,
+    "DataAquisicao": "2023-09-20T00:40:43.1717576",
+    "Condicao": "Excellent"
+  },
+  {
+    "Id": 12,
+    "LivroId": 12,
+    "DataAquisicao": "2023-09-20T00:40:43.1717578",
+    "Condicao": "Poor"
+  },
+  {
+    "Id": 13,
+    "LivroId": 13,
+    "DataAquisicao": "2023-09-20T00:40:43.171758",
+    "Condicao": "Good"
+  },
+  {
+    "Id": 14,
+    "LivroId": 14,
+    "DataAquisicao": "2023-09-20T00:40:43.1717609",
+    "Condicao": "Fair"
+  },
+  {
+    "Id": 15,
+    "LivroId": 15,
+    "DataAquisicao": "2023-09-20T00:40:43.1717611",
+    "Condicao": "Excellent"
+  },
+  {
+    "Id": 16,
+    "LivroId": 16,
+    "DataAquisicao": "2023-09-20T00:40:43.1717613",
+    "Condicao": "Poor"
+  },
+  {
+    "Id": 17,
+    "LivroId": 17,
+    "DataAquisicao": "2023-09-20T00:40:43.1717616",
+    "Condicao": "Good"
+  },
+  {
+    "Id": 18,
+    "LivroId": 18,
+    "DataAquisicao": "2023-09-20T00:40:43.1717619",
+    "Condicao": "Fair"
+  },
+  {
+    "Id": 19,
+    "LivroId": 19,
+    "DataAquisicao": "2023-09-20T00:40:43.1717621",
+    "Condicao": "Excellent"
+  },
+  {
+    "Id": 20,
+    "LivroId": 20,
+    "DataAquisicao": "2023-09-20T00:40:43.1717626",
+    "Condicao": "Poor"
+  }
+]

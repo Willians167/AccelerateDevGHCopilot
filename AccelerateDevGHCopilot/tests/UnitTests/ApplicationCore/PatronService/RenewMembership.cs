@@ -16,127 +16,130 @@ public class RenewMembershipTest
         _patronService = new PatronService(_mockPatronRepository);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Renews the membership successfully without loans")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Renews the membership successfully without loans")]
     public async Task RenewMembership_RenewsMembershipSuccessfully()
     {
         // Arrange
         var patron = PatronFactory.CreateCurrentPatron();
-        var membershipEnd = patron.MembershipEnd;
+        var membershipEnd = patron.FimAssociacao;
         var patronId = patron.Id;
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.Success, renewalStatus);
-        Assert.Equal(membershipEnd.AddYears(1), patron.MembershipEnd);
+        Assert.Equal(MembershipRenewalStatus.Sucesso, renewalStatus);
+        Assert.Equal(membershipEnd.AddYears(1), patron.FimAssociacao);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Renews the membership successfully with expired membership")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Renews the membership successfully with expired membership")]
     public async Task RenewMembership_RenewsMembershipSuccessfullyWithExpiredMembership()
     {
         // Arrange
         //var membershipEnd = DateTime.Now.AddMonths(-2);
         var patron = PatronFactory.CreateExpiredPatron();
-        var membershipEnd = patron.MembershipEnd;
+        var membershipEnd = patron.FimAssociacao;
         var patronId = patron.Id;
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.Success, renewalStatus);
-        Assert.Equal(membershipEnd.AddYears(1), patron.MembershipEnd);
+        Assert.Equal(MembershipRenewalStatus.Sucesso, renewalStatus);
+        Assert.Equal(membershipEnd.AddYears(1), patron.FimAssociacao);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Renews the membership successfully with returned loans")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Renews the membership successfully with returned loans")]
     public async Task RenewMembership_RenewsMembershipSuccessfullyWithReturnedLoans()
     {
         // Arrange
         var membershipEnd = DateTime.Now.AddDays(1);
         var patron = PatronFactory.CreateCurrentPatron();
-        patron.MembershipEnd = membershipEnd;
+        patron.FimAssociacao = membershipEnd;
         var patronId = patron.Id;
-        patron.Loans = new List<Loan> {
+        patron.Emprestimos = new List<Loan> {
             LoanFactory.CreateReturnedLoanForPatron(patron)
         };
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.Success, renewalStatus);
-        Assert.Equal(membershipEnd.AddYears(1), patron.MembershipEnd);
+        Assert.Equal(MembershipRenewalStatus.Sucesso, renewalStatus);
+        Assert.Equal(membershipEnd.AddYears(1), patron.FimAssociacao);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Renews the membership successfully with current loans")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Renews the membership successfully with current loans")]
     public async Task RenewMembership_RenewsMembershipSuccessfullyWithCurrentLoans()
     {
         // Arrange
         var membershipEnd = DateTime.Now.AddDays(1);
         var patron = PatronFactory.CreateCurrentPatron();
-        patron.MembershipEnd = membershipEnd;
+        patron.FimAssociacao = membershipEnd;
         var patronId = patron.Id;
-        patron.Loans = new List<Loan> {
+        patron.Emprestimos = new List<Loan> {
             LoanFactory.CreateCurrentLoanForPatron(patron)
         };
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.Success, renewalStatus);
-        Assert.Equal(membershipEnd.AddYears(1), patron.MembershipEnd);
+        Assert.Equal(MembershipRenewalStatus.Sucesso, renewalStatus);
+        Assert.Equal(membershipEnd.AddYears(1), patron.FimAssociacao);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Returns PatronNotFound if patron is not found")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Returns LeitorNaoEncontrado if patron is not found")]
     public async Task RenewMembership_ReturnsPatronNotFound()
     {
         // Arrange
         var patronId = 42;
-        _mockPatronRepository.GetPatron(patronId).Returns((Patron?)null);
+        _mockPatronRepository.ObterLeitor(patronId).Returns((Leitor?)null);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.PatronNotFound, renewalStatus);
+        Assert.Equal(MembershipRenewalStatus.LeitorNaoEncontrado, renewalStatus);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Returns TooEarlyToRenew if renewal is not allowed yet")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Returns MuitoCedoParaRenovar if renewal is not allowed yet")]
     public async Task RenewMembership_ReturnsTooEarlyToRenew()
     {
         // Arrange
         var patron = PatronFactory.CreateTooEarlyToRenewPatron();
         var patronId = patron.Id;
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.TooEarlyToRenew, renewalStatus);
+        Assert.Equal(MembershipRenewalStatus.MuitoCedoParaRenovar, renewalStatus);
     }
 
-    [Fact(DisplayName = "PatronService.RenewMembership: Returns LoanNotReturned if patron has overdue loans")]
+    [Fact(DisplayName = "PatronService.RenovarAssociacao: Returns EmprestimoNaoDevolvido if patron has overdue loans")]
     public async Task RenewMembership_ReturnsLoanNotReturned()
     {
         // Arrange
         var patron = PatronFactory.CreateCurrentPatron();
         var patronId = patron.Id;
-        patron.Loans = new List<Loan> {
+        patron.Emprestimos = new List<Loan> {
             LoanFactory.CreateExpiredLoanForPatron(patron)
         };
-        _mockPatronRepository.GetPatron(patronId).Returns(patron);
+        _mockPatronRepository.ObterLeitor(patronId).Returns(patron);
 
         // Act
-        MembershipRenewalStatus renewalStatus = await _patronService.RenewMembership(patronId);
+        MembershipRenewalStatus renewalStatus = await _patronService.RenovarAssociacao(patronId);
 
         // Assert
-        Assert.Equal(MembershipRenewalStatus.LoanNotReturned, renewalStatus);
+        Assert.Equal(MembershipRenewalStatus.EmprestimoNaoDevolvido, renewalStatus);
     }
 }
+
+
+

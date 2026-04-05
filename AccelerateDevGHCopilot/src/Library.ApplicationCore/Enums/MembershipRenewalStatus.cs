@@ -1,21 +1,24 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 
 namespace Library.ApplicationCore.Enums;
 
 public enum MembershipRenewalStatus
 {
-    [Description("Membership renewal was successful.")]
-    Success,
+    [Description("A renovaÃ§Ã£o da associaÃ§Ã£o foi realizada com sucesso.")]
+    Sucesso,
 
-    [Description("Patron not found.")]
-    PatronNotFound,
+    [Description("Leitor nÃ£o encontrado.")]
+    LeitorNaoEncontrado,
 
-    [Description("It is too early to renew the membership.")]
-    TooEarlyToRenew,
+    [Description("Ainda Ã© cedo para renovar a associaÃ§Ã£o.")]
+    MuitoCedoParaRenovar,
 
-    [Description("Cannot renew membership due to an outstanding loan.")]
-    LoanNotReturned,
+    [Description("NÃ£o Ã© possÃ­vel renovar a associaÃ§Ã£o devido a emprÃ©stimo pendente.")]
+    EmprestimoNaoDevolvido,
 
-    [Description("Cannot renew membership due to an error.")]
-    Error
+    [Description("NÃ£o foi possÃ­vel renovar a associaÃ§Ã£o devido a um erro.")]
+    Erro
 }
+
+
+

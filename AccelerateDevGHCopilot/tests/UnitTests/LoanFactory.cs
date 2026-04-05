@@ -1,42 +1,44 @@
-using Library.ApplicationCore.Entities;
+﻿using Library.ApplicationCore.Entities;
 
 public static class LoanFactory
 {
     public static int loanId = 777;
 
-    public static Loan CreateReturnedLoanForPatron(Patron patron)
+    public static Loan CreateReturnedLoanForPatron(Leitor patron)
     {
         return new Loan
         {
             Id = loanId++,
-            DueDate = DateTime.Now.AddDays(1),
-            ReturnDate = DateTime.Now.AddDays(-1),
-            PatronId = patron.Id,
-            Patron = patron
+            DataPrevistaDevolucao = DateTime.Now.AddDays(1),
+            DataDevolucao = DateTime.Now.AddDays(-1),
+            LeitorId = patron.Id,
+            Leitor = patron
         };
     }
 
-    public static Loan CreateCurrentLoanForPatron(Patron patron)
+    public static Loan CreateCurrentLoanForPatron(Leitor patron)
     {
         return new Loan
         {
             Id = loanId++,
-            DueDate = DateTime.Now.AddDays(1),
-            ReturnDate = null,
-            PatronId = patron.Id,
-            Patron = patron
+            DataPrevistaDevolucao = DateTime.Now.AddDays(1),
+            DataDevolucao = null,
+            LeitorId = patron.Id,
+            Leitor = patron
         };
     }
 
-    public static Loan CreateExpiredLoanForPatron(Patron patron)
+    public static Loan CreateExpiredLoanForPatron(Leitor patron)
     {
         return new Loan
         {
             Id = loanId++,
-            DueDate = DateTime.Now.AddDays(-1),
-            ReturnDate = null,
-            PatronId = patron.Id,
-            Patron = patron
+            DataPrevistaDevolucao = DateTime.Now.AddDays(-1),
+            DataDevolucao = null,
+            LeitorId = patron.Id,
+            Leitor = patron
         };
     }
 }
+
+

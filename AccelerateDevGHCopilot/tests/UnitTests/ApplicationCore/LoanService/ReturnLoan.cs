@@ -16,84 +16,87 @@ public class ReturnLoanTest
         _loanService = new LoanService(_mockLoanRepository);
     }
 
-    [Fact(DisplayName = "LoanService.ReturnLoan: Returns LoanNotFound if loan is not found")]
+    [Fact(DisplayName = "LoanService.DevolverEmprestimo: Returns EmprestimoNaoEncontrado if loan is not found")]
     public async Task ReturnLoan_ReturnsLoanNotFound()
     {
         // Arrange
         var loanId = 1;
-        _mockLoanRepository.GetLoan(loanId).Returns((Loan?)null);
+        _mockLoanRepository.ObterEmprestimo(loanId).Returns((Loan?)null);
 
         // Act
-        LoanReturnStatus returnStatus = await _loanService.ReturnLoan(loanId);
+        LoanReturnStatus returnStatus = await _loanService.DevolverEmprestimo(loanId);
 
         // Assert
-        Assert.Equal(LoanReturnStatus.LoanNotFound, returnStatus);
+        Assert.Equal(LoanReturnStatus.EmprestimoNaoEncontrado, returnStatus);
     }
 
-    [Fact(DisplayName = "LoanService.ReturnLoan: Returns AlreadyReturned if loan is already returned")]
+    [Fact(DisplayName = "LoanService.DevolverEmprestimo: Returns JaDevolvido if loan is already returned")]
     public async Task ReturnLoan_ReturnsAlreadyReturned()
     {
         // Arrange
         var patron = PatronFactory.CreateCurrentPatron();
         var loan = LoanFactory.CreateReturnedLoanForPatron(patron);
         var loanId = loan.Id;
-        _mockLoanRepository.GetLoan(loanId).Returns(loan);
+        _mockLoanRepository.ObterEmprestimo(loanId).Returns(loan);
 
         // Act
-        LoanReturnStatus returnStatus = await _loanService.ReturnLoan(loanId);
+        LoanReturnStatus returnStatus = await _loanService.DevolverEmprestimo(loanId);
 
         // Assert
-        Assert.Equal(LoanReturnStatus.AlreadyReturned, returnStatus);
+        Assert.Equal(LoanReturnStatus.JaDevolvido, returnStatus);
     }
 
-    [Fact(DisplayName = "LoanService.ReturnLoan: Returns Success and updates return date for a patron with current membership")]
+    [Fact(DisplayName = "LoanService.DevolverEmprestimo: Returns Sucesso and updates return date for a patron with current membership")]
     public async Task ReturnLoan_ReturnsSuccessAndUpdateReturnDate()
     {
         // Arrange
         var patron = PatronFactory.CreateCurrentPatron();
         var loan = LoanFactory.CreateCurrentLoanForPatron(patron);
         var loanId = loan.Id;
-        _mockLoanRepository.GetLoan(loanId).Returns(loan);
+        _mockLoanRepository.ObterEmprestimo(loanId).Returns(loan);
 
         // Act
-        LoanReturnStatus returnStatus = await _loanService.ReturnLoan(loanId);
+        LoanReturnStatus returnStatus = await _loanService.DevolverEmprestimo(loanId);
 
         // Assert
-        Assert.Equal(LoanReturnStatus.Success, returnStatus);
-        Assert.NotNull(loan.ReturnDate);
+        Assert.Equal(LoanReturnStatus.Sucesso, returnStatus);
+        Assert.NotNull(loan.DataDevolucao);
     }
 
-    [Fact(DisplayName = "LoanService.ReturnLoan: Returns Success and updates return date for an expired loan")]
+    [Fact(DisplayName = "LoanService.DevolverEmprestimo: Returns Sucesso and updates return date for an expired loan")]
     public async Task ReturnLoan_ReturnsSuccessAndUpdateReturnDateForExpiredLoan()
     {
         // Arrange
         var patron = PatronFactory.CreateCurrentPatron();
         var loan = LoanFactory.CreateExpiredLoanForPatron(patron);
         var loanId = loan.Id;
-        _mockLoanRepository.GetLoan(loanId).Returns(loan);
+        _mockLoanRepository.ObterEmprestimo(loanId).Returns(loan);
 
         // Act
-        LoanReturnStatus returnStatus = await _loanService.ReturnLoan(loanId);
+        LoanReturnStatus returnStatus = await _loanService.DevolverEmprestimo(loanId);
 
         // Assert
-        Assert.Equal(LoanReturnStatus.Success, returnStatus);
-        Assert.NotNull(loan.ReturnDate);
+        Assert.Equal(LoanReturnStatus.Sucesso, returnStatus);
+        Assert.NotNull(loan.DataDevolucao);
     }
 
-    [Fact(DisplayName = "LoanService.ReturnLoan: Returns Success and updates return date for a patron with expired membership")]
+    [Fact(DisplayName = "LoanService.DevolverEmprestimo: Returns Sucesso and updates return date for a patron with expired membership")]
     public async Task ReturnLoan_ReturnsSuccessAndUpdateReturnDateForExpiredPatron()
     {
         // Arrange
         var patron = PatronFactory.CreateExpiredPatron();
         var loan = LoanFactory.CreateCurrentLoanForPatron(patron);
         var loanId = loan.Id;
-        _mockLoanRepository.GetLoan(loanId).Returns(loan);
+        _mockLoanRepository.ObterEmprestimo(loanId).Returns(loan);
 
         // Act
-        LoanReturnStatus returnStatus = await _loanService.ReturnLoan(loanId);
+        LoanReturnStatus returnStatus = await _loanService.DevolverEmprestimo(loanId);
 
         // Assert
-        Assert.Equal(LoanReturnStatus.Success, returnStatus);
-        Assert.NotNull(loan.ReturnDate);
+        Assert.Equal(LoanReturnStatus.Sucesso, returnStatus);
+        Assert.NotNull(loan.DataDevolucao);
     }
 }
+
+
+

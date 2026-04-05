@@ -1,4 +1,4 @@
-using Library.ApplicationCore;
+﻿using Library.ApplicationCore;
 using Library.ApplicationCore.Entities;
 
 namespace Library.Infrastructure.Data;
@@ -12,45 +12,45 @@ public class JsonPatronRepository : IPatronRepository
         _jsonData = jsonData;
     }
 
-    public async Task<List<Patron>> SearchPatrons(string searchInput)
+    public async Task<List<Leitor>> BuscarLeitores(string searchInput)
     {
-        await _jsonData.EnsureDataLoaded();
+        await _jsonData.GarantirDadosCarregados();
 
-        List<Patron> searchResults = new List<Patron>();
-        foreach (Patron patron in _jsonData.Patrons)
+        List<Leitor> searchResults = new List<Leitor>();
+        foreach (Leitor patron in _jsonData.Leitores)
         {
-            if (patron.Name.Contains(searchInput))
+            if (patron.Nome.Contains(searchInput))
             {
                 searchResults.Add(patron);
             }
         }
-        searchResults.Sort((p1, p2) => String.Compare(p1.Name, p2.Name));
+        searchResults.Sort((p1, p2) => String.Compare(p1.Nome, p2.Nome));
 
-        searchResults = _jsonData.GetPopulatedPatrons(searchResults);
+        searchResults = _jsonData.ObterLeitoresPopulados(searchResults);
 
         return searchResults;
     }
 
-    public async Task<Patron?> GetPatron(int id)
+    public async Task<Leitor?> ObterLeitor(int id)
     {
-        await _jsonData.EnsureDataLoaded();
+        await _jsonData.GarantirDadosCarregados();
 
-        foreach (Patron patron in _jsonData.Patrons!)
+        foreach (Leitor patron in _jsonData.Leitores!)
         {
             if (patron.Id == id)
             {
-                Patron populated = _jsonData.GetPopulatedPatron(patron);
+                Leitor populated = _jsonData.ObterLeitorPopulado(patron);
                 return populated;
             }
         }
         return null;
     }
 
-    public async Task UpdatePatron(Patron patron)
+    public async Task AtualizarLeitor(Leitor patron)
     {
-        await _jsonData.EnsureDataLoaded();
-        var patrons = _jsonData.Patrons!;
-        Patron existingPatron = null;
+        await _jsonData.GarantirDadosCarregados();
+        var patrons = _jsonData.Leitores!;
+        Leitor existingPatron = null;
         foreach (var p in patrons)
         {
             if (p.Id == patron.Id)
@@ -61,13 +61,16 @@ public class JsonPatronRepository : IPatronRepository
         }
         if (existingPatron != null)
         {
-            existingPatron.Name = patron.Name;
-            existingPatron.ImageName = patron.ImageName;
-            existingPatron.MembershipStart = patron.MembershipStart;
-            existingPatron.MembershipEnd = patron.MembershipEnd;
-            existingPatron.Loans = patron.Loans;
-            await _jsonData.SavePatrons(patrons);
-            await _jsonData.LoadData();
+            existingPatron.Nome = patron.Nome;
+            existingPatron.NomeImagem = patron.NomeImagem;
+            existingPatron.InicioAssociacao = patron.InicioAssociacao;
+            existingPatron.FimAssociacao = patron.FimAssociacao;
+            existingPatron.Emprestimos = patron.Emprestimos;
+            await _jsonData.SalvarLeitores(patrons);
+            await _jsonData.CarregarDados();
         }
     }
 }
+
+
+

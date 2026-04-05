@@ -1,12 +1,15 @@
 ﻿namespace Library.ApplicationCore.Entities;
 
-public class Book
+public class Livro
 {
     public int Id { get; set; }
-    public required string Title { get; set; }
-    public int AuthorId { get; set; }
-    public required string Genre { get; set; }
-    public required string ImageName { get; set; }
+    public required string Titulo { get; set; }
+    public int AutorId { get; set; }
+    public required string Genero { get; set; }
+    public required string NomeImagem { get; set; }
     public required string ISBN { get; set; }
-    public Author? Author { get; set; }
+    public Autor? Autor { get; set; }
 }
+
+
+

@@ -1,7 +1,9 @@
-using Library.ApplicationCore.Enums;
+﻿using Library.ApplicationCore.Enums;
 
 public interface ILoanService
 {
-    Task<LoanReturnStatus> ReturnLoan(int loanId);
-    Task<LoanExtensionStatus> ExtendLoan(int loanId);
+    Task<LoanReturnStatus> DevolverEmprestimo(int loanId);
+    Task<LoanExtensionStatus> ProrrogarEmprestimo(int loanId);
 }
+
+

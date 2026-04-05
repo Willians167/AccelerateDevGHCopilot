@@ -1,10 +1,13 @@
 ﻿namespace Library.ApplicationCore.Entities;
 
-public class BookItem
+public class ItemLivro
 {
     public int Id { get; set; }
-    public int BookId { get; set; }
-    public DateTime AcquisitionDate { get; set; }
-    public string? Condition { get; set; }
-    public Book? Book { get; set; }
+    public int LivroId { get; set; }
+    public DateTime DataAquisicao { get; set; }
+    public string? Condicao { get; set; }
+    public Livro? Livro { get; set; }
 }
+
+
+

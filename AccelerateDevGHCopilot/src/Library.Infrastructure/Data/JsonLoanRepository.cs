@@ -1,4 +1,4 @@
-using Library.ApplicationCore;
+﻿using Library.ApplicationCore;
 using Library.ApplicationCore.Entities;
 
 namespace Library.Infrastructure.Data;
@@ -12,25 +12,25 @@ public class JsonLoanRepository : ILoanRepository
         _jsonData = jsonData;
     }
 
-    public async Task<Loan?> GetLoan(int id)
+    public async Task<Loan?> ObterEmprestimo(int id)
     {
-        await _jsonData.EnsureDataLoaded();
+        await _jsonData.GarantirDadosCarregados();
 
-        foreach (Loan loan in _jsonData.Loans!)
+        foreach (Loan loan in _jsonData.Emprestimos!)
         {
             if (loan.Id == id)
             {
-                Loan populated = _jsonData.GetPopulatedLoan(loan);
+                Loan populated = _jsonData.ObterEmprestimoPopulado(loan);
                 return populated;
             }
         }
         return null;
     }
 
-    public async Task UpdateLoan(Loan loan)
+    public async Task AtualizarEmprestimo(Loan loan)
     {
         Loan? existingLoan = null;
-        foreach (Loan l in _jsonData.Loans!)
+        foreach (Loan l in _jsonData.Emprestimos!)
         {
             if (l.Id == loan.Id)
             {
@@ -41,15 +41,17 @@ public class JsonLoanRepository : ILoanRepository
 
         if (existingLoan != null)
         {
-            existingLoan.BookItemId = loan.BookItemId;
-            existingLoan.PatronId = loan.PatronId;
-            existingLoan.LoanDate = loan.LoanDate;
-            existingLoan.DueDate = loan.DueDate;
-            existingLoan.ReturnDate = loan.ReturnDate;
+            existingLoan.ItemLivroId = loan.ItemLivroId;
+            existingLoan.LeitorId = loan.LeitorId;
+            existingLoan.DataEmprestimo = loan.DataEmprestimo;
+            existingLoan.DataPrevistaDevolucao = loan.DataPrevistaDevolucao;
+            existingLoan.DataDevolucao = loan.DataDevolucao;
 
-            await _jsonData.SaveLoans(_jsonData.Loans!);
+            await _jsonData.SalvarEmprestimos(_jsonData.Emprestimos!);
 
-            await _jsonData.LoadData();
+            await _jsonData.CarregarDados();
         }
     }
 }
+
+

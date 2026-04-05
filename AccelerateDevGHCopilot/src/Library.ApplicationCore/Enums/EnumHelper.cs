@@ -5,7 +5,7 @@ namespace Library.ApplicationCore.Enums;
 
 public static class EnumHelper
 {
-    public static string GetDescription(Enum value)
+    public static string ObterDescricao(Enum value)
     {
         if (value == null)
             return string.Empty;
@@ -25,3 +25,5 @@ public static class EnumHelper
         }
     }
 }
+
+
